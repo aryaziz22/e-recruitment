@@ -40,21 +40,21 @@
                         <button id="mobile-menu-close" class="self-end mb-6 text-gray-700 text-2xl focus:outline-none">&times;</button>
                         <nav class="flex flex-col gap-4">
                             @include('layoutLanding.navbar-menu-recursive', ['menu' => $navbarMenu])
-                            <a href="{{ route('login') }}" class="px-4 py-2 rounded-full border border-gray-900 text-gray-900 font-medium hover:bg-gray-100 transition-colors text-base">Masuk</a>
-                            <a href="{{ route('register') }}" class="flex items-center px-4 py-2 rounded-full bg-sky-400 text-white font-medium hover:bg-sky-500 transition-colors text-base shadow">
+                            <x-components-landing.button href="{{ route('login') }}" variant="outline" class="text-base">Masuk</x-components-landing.button>
+                            <x-components-landing.button href="{{ route('register') }}" class="flex items-center text-base">
                                 <span>Daftar</span>
                                 <i class="bi bi-arrow-right ms-2 text-lg"></i>
-                            </a>
+                            </x-components-landing.button>
                         </nav>
                     </div>
                 </div>
                 {{-- Buttons kanan --}}
                 <div class="hidden md:flex items-center space-x-4 ml-auto">
-                    <a href="{{ route('login') }}" class="px-6 py-2 rounded-full border border-gray-900 text-gray-900 font-medium hover:bg-gray-100 transition-colors text-base">Masuk</a>
-                    <a href="{{ route('register') }}" class="flex items-center px-6 py-2 rounded-full bg-sky-400 text-white font-medium hover:bg-sky-500 transition-colors text-base shadow">
+                    <x-components-landing.button href="{{ route('login') }}" variant="outline" class="text-sm px-4 py-2 h-10">Masuk</x-components-landing.button>
+                    <x-components-landing.button href="{{ route('register') }}" class="flex items-center text-sm px-4 py-2 h-10">
                         <span>Daftar</span>
-                        <i class="bi bi-arrow-right ms-2 text-lg"></i>
-                    </a>
+                        <i class="bi bi-arrow-right ms-2 text-base"></i>
+                    </x-components-landing.button>
                 </div>
                 {{-- Mobile menu button --}}
                 <div class="md:hidden ml-2">
@@ -145,7 +145,7 @@
                     if(start > 1) pages.push(`<button class="rounded-full w-10 h-10 flex items-center justify-center text-base font-semibold text-gray-700 hover:bg-gray-100" data-page="1">1</button>`);
                     if(start > 2) pages.push('<span class="w-10 h-10 flex items-center justify-center">...</span>');
                     for(let i=start;i<=end;i++){
-                        pages.push(`<button class="rounded-full w-10 h-10 flex items-center justify-center text-base font-semibold ${i==currentPage?'bg-sky-500 text-white':'text-gray-700 hover:bg-gray-100'}" data-page="${i}">${i}</button>`);
+                        pages.push(`<button class="rounded-full w-10 h-10 flex items-center justify-center text-base font-semibold ${i==currentPage?'text-white' : 'text-gray-700 hover:bg-gray-100'}" style="${i==currentPage?'background-color:#48A7BA;' : ''}" data-page="${i}">${i}</button>`);
                     }
                     if(end < total-1) pages.push('<span class="w-10 h-10 flex items-center justify-center">...</span>');
                     if(end < total) pages.push(`<button class="rounded-full w-10 h-10 flex items-center justify-center text-base font-semibold text-gray-700 hover:bg-gray-100" data-page="${total}">${total}</button>`);

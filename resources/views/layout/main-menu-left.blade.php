@@ -1,6 +1,10 @@
 @php
     $menu = require resource_path() . '/views/layout/main-menu-left-list.php';
     $permissionList = auth()->user()->getAllPermissions()->pluck('name')->toArray();
+    // PENAMBAHAN: Definisikan variabel $leftMenuActive di sini
+    // Jika variabel ini sudah ada dari controller, baris ini bisa disesuaikan.
+    // Jika tidak, kita bisa mengambilnya dari URL saat ini.
+    $leftMenuActive = isset($leftMenuActive) ? $leftMenuActive : request()->path();
 @endphp
 <div id="kt_app_sidebar" class="app-sidebar flex-column" data-kt-drawer="true" data-kt-drawer-name="app-sidebar" data-kt-drawer-activate="{default: true, lg: false}"
     data-kt-drawer-overlay="true" data-kt-drawer-width="250px" data-kt-drawer-direction="start" data-kt-drawer-toggle="#kt_app_sidebar_mobile_toggle">
@@ -10,7 +14,8 @@
             data-kt-scroll-offset="5px">
             <ul id="kt_app_sidebar_menu" data-kt-menu="true" data-kt-menu-expand="false"
                 class="atr-menu app-sidebar-menu-primary menu menu-column menu-rounded menu-sub-indention menu-state-bullet-primary px-3 mb-5">
-                @include('layout.main-menu-left-recursive', ['menu' => $menu])
+                {{-- PERBAIKAN: Kirim variabel $leftMenuActive ke file recursive --}}
+                @include('layout.main-menu-left-recursive', ['menu' => $menu, 'leftMenuActive' => $leftMenuActive])
             </ul>
         </div>
     </div>

@@ -1,4 +1,93 @@
-@charset "UTF-8";
+/* ===== Custom Card (profil perusahaan) ===== */
+.custom-card {
+  background-color: var(--bs-card-bg, #fff);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  margin-bottom: 2rem;
+  color: #222;
+  transition: background 0.2s, color 0.2s;
+}
+[data-bs-theme="dark"] .custom-card {
+  background: #151715 !important;
+  color: #bdbdbd !important;
+}
+.custom-card-header {
+  background-color: #48A7BA;
+  color: var(--bs-primary-contrast, #fff);
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+  padding: 0;
+}
+[data-bs-theme="dark"] .custom-card-header {
+  background-color: var(--bs-primary, #1B84FF) !important;
+}
+.custom-card-header .card-title-icon {
+  vertical-align: middle;
+}
+.custom-card-header .card-action-link {
+  color: var(--bs-primary-contrast, #fff);
+  text-decoration: none;
+  padding: 0.75rem 1.25rem;
+  border-left: 1px solid rgba(255,255,255,0.5);
+}
+.collapse-trigger {
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--bs-primary-contrast, #fff);
+}
+.custom-card-body {
+  padding: 1.5rem;
+}
+.avatar-container {
+  width: 100px;
+  height: 100px;
+}
+.avatar-main {
+  width: 100px;
+  height: 100px;
+  background-color: #48A7BA;
+  color: var(--bs-primary-contrast, #fff);
+}
+[data-bs-theme="dark"] .avatar-main {
+  background-color: var(--bs-primary, #1B84FF) !important;
+}
+.avatar-camera-icon {
+  width: 32px;
+  height: 32px;
+  background-color: var(--bs-card-bg, #fff);
+  border: 1px solid #dee2e6;
+}
+.info-item .info-icon {
+  color: var(--bs-secondary, #6c757d);
+}
+.collapse-trigger .bi-chevron-down {
+  display: none;
+}
+.collapse-trigger.collapsed .bi-chevron-up {
+  display: none;
+}
+.collapse-trigger.collapsed .bi-chevron-down {
+  display: inline-block;
+}
+.required:after {
+  content: " *";
+  color: red;
+}
+.btn-info {
+  background-color: var(--bs-primary, #48A7BA) !important;
+  border-color: var(--bs-primary, #48A7BA) !important;
+}
+.btn-outline-info {
+  color: var(--bs-primary, #48A7BA) !important;
+  border-color: var(--bs-primary, #48A7BA) !important;
+}
+.btn-outline-info:hover {
+  color: var(--bs-primary-contrast, #fff) !important;
+  background-color: var(--bs-primary, #48A7BA) !important;
+}
+/* ===== End Custom Card (profil perusahaan) ===== */
+/* @charset "UTF-8"; */
 /*!
  * Bootstrap  v5.3.3 (https://getbootstrap.com/)
  * Copyright 2011-2024 The Bootstrap Authors

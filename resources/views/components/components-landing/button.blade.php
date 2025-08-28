@@ -3,7 +3,7 @@
 @php
     $base = 'inline-flex items-center justify-center px-5 py-2.5 font-semibold transition-colors disabled:opacity-50';
     $filled = 'bg-[#48A7BA] text-white hover:bg-[#3990a0]';
-    $outline = 'border border-[#222] text-[#222] bg-transparent hover:bg-gray-100';
+    $outline = 'border border-[#48A7BA] text-[#48A7BA] bg-transparent hover:bg-[#48A7BA] hover:text-white';
     $classes = $base . ' ' . ($variant === 'outline' ? $outline : $filled);
 @endphp
 

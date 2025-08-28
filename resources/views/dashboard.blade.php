@@ -1,5 +1,4 @@
-@extends('layout.main')
-@section('content')
+<x-admin-layout>
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card">
@@ -7,10 +6,10 @@
                     <h3 class="card-title">Dashboard</h3>
                 </div>
                 <div class="card-body">
-                    {{auth()->user()->name}},
+                    {{ auth()->user()->name }},
                     You're logged in!
                 </div>
             </div>
         </div>
     </div>
-@endsection
+</x-admin-layout>

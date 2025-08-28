@@ -34,13 +34,27 @@
                 </div>
 
                 {{-- Logo partner --}}
+                @php
+                    // Hitung jumlah lowongan per perusahaan
+                    $topCompanies = collect($jobs)
+                        ->groupBy('company')
+                        ->map(function($items) { return count($items); })
+                        ->sortDesc()
+                        ->take(4)
+                        ->keys();
+                    $companyLogoMap = [
+                        'PT Pelindo Daya Sejahtera' => asset('assets/media/logo-partner/logopdsnew.png'),
+                        'PT TEDS' => asset('assets/media/logo-partner/logoteds.png'),
+                        'PT Pelindo' => asset('assets/media/logo-partner/logopelindo.png'),
+                        'PT Intan Sejahtera Utama' => asset('assets/media/logo-partner/logoptisu.png'),
+                    ];
+                @endphp
                 <div>
                     <p class="text-sm font-medium text-gray-500 mb-3">Perusahaan tepercaya sedang merekrut</p>
                     <div class="flex flex-wrap items-center gap-6">
-                        <img src="{{ asset('assets/media/logo-partner/logopdsnew.png') }}" alt="Pelindo Daya Sejahtera" class="object-contain" style="width:100px;height:90px;"/>
-                        <img src="{{ asset('assets/media/logo-partner/logoteds.png') }}" alt="TED5" class="object-contain" style="width:100px;height:90px;"/>
-                        <img src="{{ asset('assets/media/logo-partner/logopelindo.png') }}" alt="Pelindo" class="object-contain" style="width:100px;height:90px;"/>
-                        <img src="{{ asset('assets/media/logo-partner/logoptisu.png') }}" alt="Intan Sejahtera Utama" class="object-contain" style="width:100px;height:90px;"/>
+                        @foreach($topCompanies as $company)
+                            <img src="{{ $companyLogoMap[$company] ?? '' }}" alt="{{ $company }}" class="object-contain" style="width:100px;height:90px;"/>
+                        @endforeach
                     </div>
                 </div>
             </div>

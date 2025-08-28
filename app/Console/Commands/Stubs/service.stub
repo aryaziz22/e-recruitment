@@ -1,0 +1,20 @@
+<?php
+
+namespace $NAMESPACE$;
+
+use Illuminate\Support\Facades\DB;
+
+class $CLASS_NAME$Service
+{
+    public function store(array $request) {
+        //
+    }
+
+    public function update(array $request) {
+        //
+    }
+
+    public function destroy($id) {
+        //
+    }
+}

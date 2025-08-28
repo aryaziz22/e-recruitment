@@ -5,9 +5,7 @@ use App\Http\Controllers\Home\LandingPageController;
 use App\Http\Controllers\Master\Perusahaan\ProfileController; 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function() {
-    return redirect()->route('landing');
-});
+Route::get('/', [HomeController::class, 'index'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -15,18 +13,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/landing', [LandingPageController::class, 'index'])->name('landing');
-
+Route::get('/landing', [LandingPageController::class, 'index']);
 
 // Route untuk halaman lowongan perusahaan
 Route::get('/master/perusahaan/lowongan', function () {
     return view('master.perusahaan.lowongan');
 })->name('master.perusahaan.lowongan');
-
-// Alias untuk lowongan.index (agar tidak error jika ada yang pakai name ini)
-Route::get('/lowongan', function () {
-    return view('home.lowongan');
-})->name('lowongan.index');
 
 // Contoh route untuk profil perusahaan
 Route::get('/perusahaan', function () {

@@ -1,0 +1,11 @@
+<?php
+
+namespace {{ namespace }};
+
+{{ factoryImport }}
+use App\Models\ModelExtend;
+
+class {{ class }} extends ModelExtend
+{
+    {{ factory }}
+}

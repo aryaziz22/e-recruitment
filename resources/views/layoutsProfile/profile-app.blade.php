@@ -17,7 +17,7 @@
 
     <div x-data="{ sidebarOpen: window.innerWidth >= 1024 }" class="min-h-screen flex">
 
-        {{-- Komponen navigasi/sidebar Anda --}}
+        {{-- Komponen navigasi/sidebar --}}
         <x-profile-navigation :active="$leftMenuActive ?? ''" />
 
         <div class="flex-1 flex flex-col transition-all duration-300 ease-in-out"
@@ -58,7 +58,7 @@
                         </nav>
                     </div>
 
-                    {{-- Grup Kanan: User + Notifikasi (tidak ada perubahan) --}}
+                    {{-- Grup Kanan: User + Notifikasi --}}
                     <div class="flex items-center gap-4">
                         {{-- Icon Notifikasi --}}
                         <div class="relative">
@@ -112,7 +112,7 @@
 
             {{-- Page Content --}}
             <main class="flex-1 p-6">
-                {{ $slot }}
+                @yield('content')
             </main>
         </div>
     </div>

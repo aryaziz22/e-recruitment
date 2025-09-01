@@ -19,34 +19,36 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $arrEmployee = [
-            [
-                'full_name' => 'Admin Atria'
-            ],
+        // Admin user
+        $adminUser = [
+            'name' => 'Admin ERecruitment',
+            'number' => 'ADM001',
+            'email' => 'admin@erecruitment.test',
+            'password' => bcrypt('admin123'),
         ];
+        $admin = User::create($adminUser);
+        $adminRole = Role::where('code', 'ADMIN')->first();
+        DB::table('g_user_has_roles')->insert([
+            'g_user_id' => $admin->id,
+            'g_role_id' => $adminRole->id,
+            'is_default' => 1,
+            'model_type' => 'App\\Models\\General\\User',
+        ]);
 
-        $arrUserHasRole = [
-            [
-                'role' => 'SADM',
-                'is_default' => true
-            ]
+        // Pelamar user
+        $pelamarUser = [
+            'name' => 'Pelamar Satu',
+            'number' => 'PEL001',
+            'email' => 'pelamar@erecruitment.test',
+            'password' => bcrypt('pelamar123'),
         ];
-
-        foreach($arrEmployee as $i => $employee){
-            $createEmployee = Employee::create($employee);
-            $user = [
-                'name' => 'Admin Atria',
-                'email' => 'info@myatria.co.id',
-                'password' => "jmp@A345",
-                'g_employee_id' => $createEmployee->id,
-                'g_holding_id' => Holding::getFirstDocument('App\Models\General\Holding', [])->id,
-                'g_company_id' => Company::getFirstDocument('App\Models\General\Company', [])->id
-            ];
-
-            $createUser = User::create($user);
-            // $role = Role::where('code', $arrUserHasRole[$i]['role'])->first();
-
-            $createUser->givePermissionTo('superadmin');
-        }
+        $pelamar = User::create($pelamarUser);
+        $pelamarRole = Role::where('code', 'PELAMAR')->first();
+        DB::table('g_user_has_roles')->insert([
+            'g_user_id' => $pelamar->id,
+            'g_role_id' => $pelamarRole->id,
+            'is_default' => 1,
+            'model_type' => 'App\\Models\\General\\User',
+        ]);
     }
 }

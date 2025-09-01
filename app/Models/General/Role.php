@@ -11,9 +11,10 @@ use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Exceptions\GuardDoesNotMatch;
 use Spatie\Permission\Models\Role as SpatieRole;
 
+
 class Role extends SpatieRole
 {
-    use HasFactory, Notifiable, HasUlids, SoftDeletes;
+    use HasFactory, Notifiable, SoftDeletes;
 
     protected $table = 'g_roles';
     protected $primaryKey = 'id';

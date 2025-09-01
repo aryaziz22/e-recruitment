@@ -1,9 +1,16 @@
 @php
-    $menu = require resource_path() . '/views/layout/main-menu-left-list.php';
-    $permissionList = auth()->user()->getAllPermissions()->pluck('name')->toArray();
-    // PENAMBAHAN: Definisikan variabel $leftMenuActive di sini
-    // Jika variabel ini sudah ada dari controller, baris ini bisa disesuaikan.
-    // Jika tidak, kita bisa mengambilnya dari URL saat ini.
+    $user = auth()->user();
+    $menu = [];
+
+    if ($user) {
+        if ($user->hasRole('Pelamar')) {
+            $menu = require resource_path('views/layout/main-menu-left-list-applicant.php');
+        } else {
+            $menu = require resource_path('views/layout/main-menu-left-list.php');
+        }
+    }
+
+    $permissionList = $user && method_exists($user, 'getAllPermissions') ? $user->getAllPermissions()->pluck('name')->toArray() : [];
     $leftMenuActive = isset($leftMenuActive) ? $leftMenuActive : request()->path();
 @endphp
 <div id="kt_app_sidebar" class="app-sidebar flex-column" data-kt-drawer="true" data-kt-drawer-name="app-sidebar" data-kt-drawer-activate="{default: true, lg: false}"
@@ -14,36 +21,30 @@
             data-kt-scroll-offset="5px">
             <ul id="kt_app_sidebar_menu" data-kt-menu="true" data-kt-menu-expand="false"
                 class="atr-menu app-sidebar-menu-primary menu menu-column menu-rounded menu-sub-indention menu-state-bullet-primary px-3 mb-5">
-                {{-- PERBAIKAN: Kirim variabel $leftMenuActive ke file recursive --}}
-                @include('layout.main-menu-left-recursive', ['menu' => $menu, 'leftMenuActive' => $leftMenuActive])
+                {{-- Kirim semua variabel yang diperlukan ke file recursive --}}
+                @include('layout.main-menu-left-recursive', ['menu' => $menu, 'leftMenuActive' => $leftMenuActive, 'permissionList' => $permissionList])
             </ul>
         </div>
     </div>
 </div>
 @push('js')
 <script>
+    // Fungsi ini menandai menu aktif dan parent-nya
     function checkActiveMenu() {
-        $('ul#kt_app_sidebar_menu').each(function () {
-            var $ul = $(this);
-            $ul.find('li').each(function (e) {
-                if ($(this).hasClass('show')) {
-                    $(this).parents('li').addClass('here show');
-                }
-            });
-
-        });
+        $('ul#kt_app_sidebar_menu li.menu-item.show').parents('li.menu-item').addClass('here show');
     }
-    checkActiveMenu();
 
-    function removeMenuWithoutChild(){
-        $('ul.atr-menu').each(function(){
-            var $ul = $(this);
-            if($ul.find('li').length == 0){
-                $ul.closest('li').remove();
-                removeMenuWithoutChild();
-            }
-        });
+    // Fungsi ini menghapus menu item yang sub-menunya kosong
+    function removeEmptyMenus() {
+        while ($('ul.atr-menu:empty').length) {
+            $('ul.atr-menu:empty').closest('li.menu-item').remove();
+        }
     }
-    removeMenuWithoutChild();
+
+    // Panggil kedua fungsi setelah halaman dimuat
+    $(document).ready(function() {
+        checkActiveMenu();
+        removeEmptyMenus();
+    });
 </script>
 @endpush

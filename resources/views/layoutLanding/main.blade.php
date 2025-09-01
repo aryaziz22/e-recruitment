@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? 'Lamar | Cari Lowongan Kerja' }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="//unpkg.com/alpinejs" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,8 +34,10 @@
             <div class="flex items-center justify-between">
                 {{-- Logo kiri --}}
                 <div class="flex items-center">
-                    <img src="{{ asset('assets/media/icon/2.png') }}" alt="Logo"
-                        class="w-14 h-14 object-contain mr-8" />
+                    <a href="{{ url('/landing') }}">
+                        <img src="{{ asset('assets/media/icon/2.png') }}" alt="Logo"
+                            class="w-14 h-14 object-contain mr-8" />
+                    </a>
                 </div>
                 {{-- Menu center kiri --}}
                 @php

@@ -16,6 +16,11 @@ class CompanySeeder extends Seeder
      */
     public function run(): void
     {
+        // Pastikan holding PTMG ada
+        $holdingPTMG = Holding::firstOrCreate(
+            ['code' => 'PTMG'],
+            ['name' => 'PT MUBA GROUP', 'description' => 'Holding utama PT MUBA GROUP']
+        );
         $arrCompany = [
             ['code' => 'HOMA', 'name' => "HOMASTAS"],
             ['code' => 'LABI', 'name' => "LABINI"],
@@ -33,13 +38,10 @@ class CompanySeeder extends Seeder
         foreach($arrCompany as $i=>$company){
             $holding = Holding::where('code', $arrHolding[$i]['holding'])->first();
             $dataCompany = [
-                'code' => $company['code'],
                 'name' => $company['name'],
-                'g_holding_id' => '01jnzs551z17n6ncsfj2ccbqfs'
-                // 'g_holding_id' => $holding->id
+                'g_holding_id' => $holding ? $holding->id : null,
             ];
-            
-            Company::create($dataCompany);
+            Company::updateOrCreate(['code' => $company['code']], $dataCompany);
         }
     }
 }

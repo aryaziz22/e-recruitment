@@ -31,7 +31,7 @@ class DatabaseSeeder extends Seeder
             PermissionSeeder::class,
             RoleSeeder::class,
             UserSeeder::class,
-            RunningNumberSeeder::class,
+            // RunningNumberSeeder::class,
             // PartnerTypeSeeder::class,
             // PartnerSeeder::class,
             // PeriodSeeder::class,
@@ -59,7 +59,7 @@ class DatabaseSeeder extends Seeder
             // PaymentRequestSeeder::class,
             // PaymentSeeder::class,
             // ModuleSeeder::class,
-            RunningNumberSeeder::class,
+            // RunningNumberSeeder::class,
             // EmployeeSeeder::class,
             ParameterSeeder::class,
         ]);

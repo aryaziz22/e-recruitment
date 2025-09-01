@@ -15,17 +15,18 @@ class RoleSeeder extends Seeder
      */
     public function run(): void
     {
+        $companyId = \App\Models\General\Company::first()->id ?? 1;
         $arrRole = [
-            ['code' => 'SADM', 'name' => "Super Admin", 'description' => "Super Admin bisa akses semua menu dan fitur"],
-            ['code' => 'KEPP', 'name' => "Kepala Pondok", 'description' => "Kepala Pondok Pesantren PT MUBA"],
-            ['code' => 'ADMH', 'name' => "Admin Homastas", 'description' => "Admin untuk akses semua menu Homastas"],
-            ['code' => 'ADML', 'name' => "Admin Labini", 'description' => "Admin untuk akses semua menu Labini"],
-            ['code' => 'KASH', 'name' => "Kasir Homastas", 'description' => "Kasir untuk akses aplikasi POS Homastas"],
-            ['code' => 'SALL', 'name' => "Sales Labini", 'description' => "Sales untuk akses aplikasi POS Labini"],
+            ['code' => 'ADMIN', 'name' => "Admin", 'description' => "Admin aplikasi e-recruitment", 'g_company_id' => $companyId],
+            ['code' => 'PELAMAR', 'name' => "Pelamar", 'description' => "User pelamar lowongan kerja", 'g_company_id' => $companyId],
         ];
 
         foreach($arrRole as $role){
-            Role::create($role);
+            Role::updateOrCreate(['code' => $role['code']], [
+                'name' => $role['name'],
+                'description' => $role['description'],
+                'g_company_id' => $role['g_company_id'],
+            ]);
         }
     }
 }
